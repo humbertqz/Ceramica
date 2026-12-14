@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>ceramicA — Cerámica hecha a mano en Nuevo León</title>
+  <meta name="description" content="Tazas, platos y pequeños detalles de cerámica hechos a mano en San Nicolás de los Garza, Nuevo León. Conoce el taller de ceramicA. Envíos a todo México.">
+  <link rel="preload" href="assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="assets/vendor/gsap.min.js"></script>
+  <script defer src="assets/vendor/ScrollTrigger.min.js"></script>
+  <script defer src="ink.js"></script>
+  <script defer src="main.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24">
+      <path d="M2 12h19m-8-8 8 8-8 8" fill="none" stroke="currentColor" stroke-width="1.6"/>
+    </symbol>
+    <filter id="glass" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feImage id="lens" width="100%" height="100%" preserveAspectRatio="none" result="map"/>
+      <feDisplacementMap in="SourceGraphic" in2="map" scale="30" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </svg>
+
+  <header class="masthead">
+    <nav id="nav" aria-label="Principal">
+      <a href="#inicio" aria-current="location">Inicio</a>
+      <a href="#taller">El taller</a>
+      <a href="#piezas">Piezas</a>
+    </nav>
+    <a class="order" href="#pedidos">Hacer un pedido <svg class="icon diagonal" aria-hidden="true"><use href="#arrow"/></svg></a>
+    <button class="menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Abrir menú"><span></span><span></span></button>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio" aria-labelledby="title">
+      <div class="hero-photos">
+        <img class="current" src="assets/web/barro.webp" srcset="assets/web/barro-sm.webp 1000w, assets/web/barro.webp 2100w" alt="La luz sobre el asa de una taza de barro crudo" fetchpriority="high">
+        <img src="assets/web/esmalte.webp" srcset="assets/web/esmalte-sm.webp 1000w, assets/web/esmalte.webp 2100w" alt="Detalle del esmalte azul con vetas claras" fetchpriority="low" aria-hidden="true">
+        <img src="assets/web/fuego.webp" srcset="assets/web/fuego-sm.webp 1000w, assets/web/fuego.webp 2100w" alt="Piezas al rojo vivo dentro del horno" fetchpriority="low" aria-hidden="true">
+        <img src="assets/web/conjunto.webp" srcset="assets/web/conjunto-sm.webp 1000w, assets/web/conjunto.webp 2100w" alt="Cuatro tazas terminadas en azul y ocre" fetchpriority="low" aria-hidden="true">
+      </div>
+      <div class="intro">
+        <h1 id="title">ceramicA</h1>
+        <p>Tazas, platos y pequeños detalles<br>hechos a mano en Nuevo León.</p>
+      </div>
+      <div class="hero-controls">
+        <div class="thumbnails" role="group" aria-label="Fotografías de portada">
+          <button aria-label="Ver el barro" aria-pressed="true"><img src="assets/web/barro-thumb.webp" alt=""></button>
+          <button aria-label="Ver el esmalte" aria-pressed="false"><img src="assets/web/esmalte-thumb.webp" alt=""></button>
+          <button aria-label="Ver la cocción" aria-pressed="false"><img src="assets/web/fuego-thumb.webp" alt=""></button>
+          <button aria-label="Ver las tazas terminadas" aria-pressed="false"><img src="assets/web/conjunto-thumb.webp" alt=""></button>
+        </div>
+        <span class="counter" aria-hidden="true"><span id="frame">01</span><i></i>04</span>
+        <button class="playback" aria-label="Pausar carrusel">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path class="pause" d="M7 4h3v16H7zm7 0h3v16h-3z"/>
+            <path class="play" d="M6 3v18l14-9z"/>
+          </svg>
+        </button>
+      </div>
+      <a class="explore" href="#taller">Explorar <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </section>
+
+    <section id="taller" class="studio" aria-labelledby="studio-title">
+      <div class="studio-intro">
+        <h2 id="studio-title"><span>Dentro</span> <span>del</span> <span>taller</span></h2>
+        <img class="studio-detail" src="assets/web/secado.webp" alt="Hileras de tazas de barro aún sin asas" loading="lazy">
+        <p>ceramicA es mi pequeño taller en San Nicolás de los Garza, Nuevo León. Aquí hago cada pieza a mano, desde la curva del asa hasta el último trazo del esmalte.</p>
+      </div>
+      <div class="process-track">
+        <div class="process">
+          <div class="process-photos">
+            <img class="current" src="assets/web/torno.webp" alt="Una taza de barro boca abajo en el torno, frente a un espejo" loading="lazy">
+            <img src="assets/web/muestras.webp" alt="Muestras de esmalte blanco, rojo y verde sobre placas con relieve" aria-hidden="true" loading="lazy">
+            <img src="assets/web/sol.webp" alt="Un sol en espiral y pequeñas estrellas sobre una taza antes de la cocción" aria-hidden="true" loading="lazy">
+            <img src="assets/web/horno.webp" alt="Tazas acomodadas en el horno antes de la quema" aria-hidden="true" loading="lazy">
+          </div>
+          <div class="steps">
+            <h3><button aria-expanded="true" aria-controls="paso-1"><small>01</small>El torno</button></h3>
+            <div class="explanation" id="paso-1"><p>Cuando el barro ya sostiene su forma, volteo la taza en el torno para afinar la base. El espejo me deja ver el perfil mientras gira.</p></div>
+            <h3><button aria-expanded="false" aria-controls="paso-2"><small>02</small>Pruebas de color</button></h3>
+            <div class="explanation" id="paso-2" hidden><p>Pruebo los esmaltes en pequeñas placas de barro. Las ranuras me ayudan a ver dónde se acumula el color y cómo cambia sobre el relieve.</p></div>
+            <h3><button aria-expanded="false" aria-controls="paso-3"><small>03</small>El dibujo</button></h3>
+            <div class="explanation" id="paso-3" hidden><p>En esta taza, una espiral se convierte en sol. Dibujo los rayos uno por uno y reparto las estrellas hasta llegar al asa.</p></div>
+            <h3><button aria-expanded="false" aria-controls="paso-4"><small>04</small>La quema</button></h3>
+            <div class="explanation" id="paso-4" hidden><p>Acomodo las piezas en el horno con espacio entre ellas. Al abrirlo, ya frío, veo cómo quedaron los colores y dónde se fundieron los trazos.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="piezas" class="gallery" aria-labelledby="gallery-title" aria-roledescription="carrusel">
+      <h2 id="gallery-title">Piezas</h2>
+      <button class="piece-photos" aria-label="Ampliar la fotografía" aria-haspopup="dialog">
+        <img class="current" src="assets/web/espiral.webp" alt="Taza con espiral azul sobre fondo claro" loading="lazy">
+        <img aria-hidden="true" src="assets/web/estrellas.webp" alt="Taza color arena con un sol y estrellas" loading="lazy">
+        <img aria-hidden="true" src="assets/web/trazos.webp" alt="Taza de líneas cruzadas en ocre y azul" loading="lazy">
+        <img aria-hidden="true" src="assets/web/azul.webp" alt="Taza blanca con pinceladas azul cobalto" loading="lazy">
+        <img aria-hidden="true" src="assets/web/cobre.webp" alt="Taza oscura con una franja de tonos cobrizos" loading="lazy">
+        <img aria-hidden="true" src="assets/web/taza-9.webp" alt="Taza de esmalte azul profundo" loading="lazy">
+        <img aria-hidden="true" src="assets/web/taza-16.webp" alt="Taza con bandas de colores tierra" loading="lazy">
+        <img aria-hidden="true" src="assets/web/taza-10.webp" alt="Taza azul y blanca con trazos vegetales" loading="lazy">
+        <img aria-hidden="true" data-square src="assets/web/taza-20.webp" alt="Dos vasos de esmalte marrón apilados" loading="lazy">
+        <img aria-hidden="true" src="assets/web/taza-13.webp" alt="Taza con dibujo de sol y borde azul" loading="lazy">
+        <img aria-hidden="true" src="assets/web/taza-7.webp" alt="Taza de manchas azules con el asa hacia la derecha" loading="lazy">
+        <img aria-hidden="true" src="assets/web/taza-11.webp" alt="Taza de esmalte oscuro con interior claro" loading="lazy">
+        <img aria-hidden="true" src="assets/web/taza-19.webp" alt="Taza blanca con trazos azul verdoso" loading="lazy">
+        <img aria-hidden="true" data-square src="assets/web/taza-18.webp" alt="Conjunto de tazas en tonos ámbar" loading="lazy">
+        <img aria-hidden="true" data-square src="assets/web/taza-21.webp" alt="Tazas y cucharas de cerámica azules y blancas" loading="lazy">
+        <img aria-hidden="true" src="assets/web/taza-14.webp" alt="Cuatro tazas con motivos azules y ocres" loading="lazy">
+        <img aria-hidden="true" src="assets/web/conjunto.webp" alt="Tazas en azul y ocre vistas de frente" loading="lazy">
+        <svg class="expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10V3h7m4 0h7v7m0 4v7h-7m-4 0H3v-7" stroke="currentColor" fill="none" stroke-width="1.5"/></svg>
+      </button>
+      <div class="gallery-nav">
+        <button data-step="-1" aria-label="Pieza anterior"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+        <span class="counter" aria-live="polite" aria-atomic="true"><span id="piece-number">01</span><i></i><b id="piece-total">17</b></span>
+        <button data-step="1" aria-label="Pieza siguiente"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
+      <div class="piece-caption">
+        <a class="text-link" id="inquiry" href="https://wa.me/528124907249" target="_blank" rel="noopener">Preguntar por esta pieza <svg class="icon diagonal" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </section>
+  </main>
+
+  <footer id="pedidos">
+    <div>
+      <h2>Pedidos</h2>
+      <p>Cuéntame qué pieza te gustó y a qué ciudad la enviamos. Hago envíos a toda la República Mexicana.</p>
+      <a class="text-link" id="contact" href="https://wa.me/528124907249" target="_blank" rel="noopener">Escríbeme por WhatsApp <svg class="icon diagonal" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+    <div class="credits">
+      <a href="#inicio">ceramicA</a>
+      <span>San Nicolás de los Garza, Nuevo León</span>
+      <a href="#inicio">Volver arriba <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+  </footer>
+
+  <a class="whatsapp" href="https://wa.me/528124907249" aria-label="Consultar por WhatsApp" target="_blank" rel="noopener">
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <path fill="none" stroke="currentColor" stroke-width="2.2" d="M5.1 22.6A12.6 12.6 0 1 1 9.7 27L3.3 28.8Z"/>
+      <path fill="currentColor" d="M11.3 9.2c-.6 0-1 .2-1.4.7-.6.7-1.3 1.5-1.3 3.1 0 1.8 1.4 4 3.4 6.1 2.2 2.3 5.8 4 7.7 4 1.6 0 3.6-1 3.8-2.4.2-1.2.2-1.4-.2-1.6l-3.5-1.7c-.4-.2-.7-.1-1 .3l-1.3 1.6c-.2.2-.5.3-.9.1-2-.9-3.5-2.2-4.5-4-.2-.3-.1-.5.1-.8l1.1-1.3c.2-.3.3-.6.1-1l-1.1-2.7c-.2-.4-.4-.4-1-.4Z"/>
+    </svg>
+  </a>
+  <dialog id="viewer" aria-label="Fotografía ampliada">
+    <img src="assets/web/espiral.webp" alt="" loading="lazy">
+    <button aria-label="Cerrar fotografía" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 4 16 16m0-16L4 20" stroke="currentColor" stroke-width="1.5"/></svg></button>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,19 @@
+# Metadatos de macOS y Windows
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+
+# Configuración local
+.env
+.env.*
+!.env.example
+!.env.*.example
+/.claude/settings.local.json
+
+# Dependencias instaladas y registros locales
+node_modules/
+*.log
+
+# ZIP generado para distribuir el sitio
+/ceramicA-web.zip
