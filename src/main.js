@@ -60,7 +60,7 @@ function setupNavigation() {
     const lens = widget.getBoundingClientRect();
     const center = (lens.top + lens.bottom) / 2;
     const active = footerTop <= marker ? -1 : tops.findLastIndex(top => top <= marker);
-    widget.classList.toggle("on-paper", center >= footerTop || (center >= tops[1] && center < tops[2]));
+    widget.classList.toggle("on-paper", center >= tops[1] && center < tops[2]);
     links.forEach((link, index) => {
       if (index === active) link.setAttribute("aria-current", "location");
       else link.removeAttribute("aria-current");
@@ -264,39 +264,46 @@ function setupStudio() {
 }
 
 function setupGallery() {
-  const photos = one(".piece-photos");
-  const gallery = photoStack(photos);
+  const pieces = all(".masonry .piece");
   const viewer = one("#viewer");
-  const full = one("img", viewer);
-  one("#piece-total").textContent = number(gallery.length - 1);
-  function update(step) {
-    gallery.show(gallery.index + step);
-    const image = gallery.current;
-    const id = number(gallery.index);
-    one("#piece-number").textContent = id;
-    one("#inquiry").href = whatsapp(`¡Hola, ceramicA! Me interesa la foto ${id} de Piezas. ¿Me compartes el precio y la disponibilidad?`);
-    photos.setAttribute("aria-label", "Ampliar foto " + id + ". " + image.alt);
-    if (viewer.open) {
-      full.toggleAttribute("data-square", image.hasAttribute("data-square"));
-      full.src = image.src;
-      full.alt = image.alt;
-    }
+  const photo = one("img", viewer);
+  const inquiry = one("#inquiry", viewer);
+  const status = one(".viewer-status", viewer);
+  let opener;
+  let current = 0;
+
+  function show(index) {
+    current = (index + pieces.length) % pieces.length;
+    const piece = pieces[current];
+    photo.src = piece.href;
+    photo.alt = one("img", piece).alt;
+    status.textContent = `Foto ${current + 1} de ${pieces.length}. ${photo.alt}`;
+    inquiry.href = whatsapp(`¡Hola, ceramicA! Me interesa la foto ${number(current)} de Piezas. ¿Me compartes el precio y la disponibilidad?`);
   }
-  all("[data-step]").forEach(button => button.addEventListener("click", () => update(Number(button.dataset.step))));
-  enableSwipe(photos, update);
-  enableSwipe(viewer, update);
-  photos.addEventListener("click", () => {
-    viewer.showModal();
-    update(0);
-  });
-  viewer.addEventListener("click", () => viewer.close());
-  for (const area of [one(".gallery"), viewer]) {
-    area.addEventListener("keydown", event => {
-      if (event.key === "ArrowLeft") update(-1);
-      if (event.key === "ArrowRight") update(1);
+
+  pieces.forEach((piece, index) => {
+    piece.addEventListener("click", event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      opener = piece;
+      show(index);
+      viewer.showModal();
     });
-  }
-  update(0);
+  });
+  all("[data-viewer-step]", viewer).forEach(button => {
+    button.addEventListener("click", () => show(current + Number(button.dataset.viewerStep)));
+  });
+  viewer.addEventListener("keydown", event => {
+    if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+      event.preventDefault();
+      show(current + (event.key === "ArrowLeft" ? -1 : 1));
+    }
+  });
+  one("button[autofocus]", viewer).addEventListener("click", () => viewer.close());
+  viewer.addEventListener("click", event => {
+    if (event.target === viewer) viewer.close();
+  });
+  viewer.addEventListener("close", () => opener?.focus());
 }
 
 // Los canales rojo y verde desplazan la imagen de fondo en X e Y.
@@ -323,6 +330,85 @@ function setupLens() {
   one(".whatsapp").style.setProperty("--lens-filter", "url(#glass) blur(1px)");
 }
 
+function setupOrdersPond() {
+  const section = one("#pedidos");
+  const canvas = one(".orders-pond", section);
+  if (!window.AsciiKoi || !canvas.getContext("2d")) return;
+
+  const pond = AsciiKoi.createPond({
+    canvas,
+    dpr: () => Math.min(devicePixelRatio, 2),
+    palette: () => ({
+      dark: true, water: "#000000", ink: "#ebe6dc", accent: "#e8784f",
+      koiLight: "#ebe6dc", koiDark: "#282829"
+    })
+  });
+  let visible = false;
+  let frame;
+  let last = 0;
+  let time = 0;
+  let playUntil = 0;
+  let press;
+
+  function draw(now) {
+    if (!last || now - last >= 32) {
+      if (last) time += Math.min((now - last) / 1000, 0.05);
+      pond.seek(time);
+      last = now;
+    }
+    if (!reducedMotion.matches || time < playUntil) frame = requestAnimationFrame(draw);
+  }
+
+  function sync() {
+    cancelAnimationFrame(frame);
+    last = 0;
+    if (visible && !document.hidden && (!reducedMotion.matches || time < playUntil)) {
+      frame = requestAnimationFrame(draw);
+    }
+  }
+
+  function interact(event, action) {
+    const bounds = canvas.getBoundingClientRect();
+    if (pond[action](event.clientX - bounds.left, event.clientY - bounds.top) && reducedMotion.matches) {
+      playUntil = time + 5;
+      sync();
+    }
+  }
+
+  section.addEventListener("pointerdown", event => {
+    press = undefined;
+    if (!event.isPrimary || event.button !== 0 || event.target.closest("a, button")) return;
+    press = { id: event.pointerId, x: event.clientX, y: event.clientY, at: event.timeStamp };
+  });
+  section.addEventListener("pointercancel", () => { press = undefined; });
+  section.addEventListener("pointerup", event => {
+    const start = press;
+    press = undefined;
+    if (start?.id !== event.pointerId || event.target.closest("a, button")) return;
+    if (Math.hypot(event.clientX - start.x, event.clientY - start.y) > 12) return;
+    const hold = event.pointerType === "touch" && event.timeStamp - start.at >= 500;
+    interact(event, hold ? "feed" : "paw");
+  });
+  section.addEventListener("contextmenu", event => {
+    if (event.target.closest("a, button")) return;
+    event.preventDefault();
+    if (event.pointerType !== "touch") interact(event, "feed");
+  });
+
+  new ResizeObserver(([{ contentRect }]) => {
+    const { width, height } = contentRect;
+    if (!width || !height) return;
+    pond.size(Math.round(width), Math.round(height));
+    pond.seek(time);
+  }).observe(canvas);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    sync();
+  }).observe(canvas);
+  reducedMotion.addEventListener("change", sync);
+  document.addEventListener("visibilitychange", sync);
+}
+
 function setupMotion() {
   if (!window.gsap || !window.ScrollTrigger) return;
   gsap.registerPlugin(ScrollTrigger);
@@ -343,10 +429,6 @@ function setupMotion() {
       scale: .6, ease: "none",
       scrollTrigger: { trigger: ".studio-intro", start: "top bottom", end: "top 20%", scrub: true }
     });
-    gsap.from(".piece-photos", {
-      clipPath: "inset(12% 10% 12% 10%)", ease: "none",
-      scrollTrigger: { trigger: ".gallery", start: "top bottom", end: "top 8%", scrub: true }
-    });
   });
   document.fonts.ready.then(() => ScrollTrigger.refresh());
 }
@@ -356,4 +438,5 @@ setupCover();
 setupStudio();
 setupGallery();
 setupLens();
+setupOrdersPond();
 setupMotion();
