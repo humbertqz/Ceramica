@@ -26,7 +26,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 body, h1, h2, h3, p { margin: 0; }
-body:has(dialog[open]), body.menu-open { overflow: hidden; }
+body.menu-open { overflow: hidden; }
 a, button { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
 button { padding: 0; border: none; font: inherit; letter-spacing: inherit; background: none; cursor: pointer; }
 a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline-offset: 6px; }
@@ -84,9 +84,9 @@ nav :is([aria-current], a:hover)::before { transform: scale(1); }
   border-radius: 99px;
   transition: background .3s, color .3s;
 }
-.order:hover, #viewer button:hover { color: var(--ink); background: var(--paper); }
+.order:hover { color: var(--ink); background: var(--paper); }
 .order:hover .diagonal { translate: 2px -2px; }
-.menu { display: none; }
+.nav-toggle { display: none; }
 
 /* Portada fotográfica */
 .hero, .gallery { background: var(--ink); color: var(--paper); }
@@ -218,39 +218,12 @@ h1 { font-size: min(14.3vw, 28svh); line-height: .94; letter-spacing: -.058em; m
 .piece img { width: 100%; height: auto; }
 .piece:focus-visible { outline-offset: -4px; }
 
-#viewer {
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  max-height: none;
+#spotlight {
   background: var(--ink);
   color: var(--paper);
-  border: none;
-  padding: 0;
+  font-family: inherit;
 }
-#viewer[open] {
-  display: grid;
-  grid-template-rows: minmax(0, 1fr) auto;
-  justify-items: center;
-  gap: 12px;
-  padding: 72px var(--gutter) max(24px, env(safe-area-inset-bottom));
-}
-#viewer img { width: auto; height: 100%; object-fit: contain; }
-#viewer button {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  aspect-ratio: 1;
-  border: 1px solid var(--muted);
-  border-radius: 50%;
-}
-#viewer button svg { width: 55%; }
-#viewer button[autofocus] { position: absolute; top: 16px; right: var(--gutter); }
-.viewer-actions { display: flex; align-items: center; justify-content: center; gap: clamp(8px, 3vw, 32px); }
-.viewer-actions button { flex: none; }
-.viewer-actions button:first-child svg { rotate: 180deg; }
-.viewer-actions .text-link { text-align: center; }
-.viewer-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#spotlight [role="button"]:focus-visible { outline: 2px solid currentColor; }
 
 /* Pedidos y lente flotante */
 footer {
@@ -337,10 +310,10 @@ footer .text-link { font-size: var(--body); }
   :root { --gutter: 6vw; --edge: max(28px, calc(env(safe-area-inset-bottom) + 16px)); --space: 76px; }
   .masthead { gap: 20px; padding-block: 20px; }
   .order { justify-self: start; font-size: 14px; gap: 12px; padding: 11px 15px; }
-  .menu { display: grid; align-content: center; gap: 6px; width: 44px; height: 44px; justify-items: center; margin-right: -8px; }
-  .menu span { background: currentColor; width: 27px; height: 1.5px; transition: transform .4s var(--ease); }
-  .menu[aria-expanded=true] span:first-child { transform: translateY(3.75px) rotate(45deg); }
-  .menu[aria-expanded=true] span:last-child { transform: translateY(-3.75px) rotate(-45deg); }
+  .nav-toggle { display: grid; align-content: center; gap: 6px; width: 44px; height: 44px; justify-items: center; margin-right: -8px; }
+  .nav-toggle span { background: currentColor; width: 27px; height: 1.5px; transition: transform .4s var(--ease); }
+  .nav-toggle[aria-expanded=true] span:first-child { transform: translateY(3.75px) rotate(45deg); }
+  .nav-toggle[aria-expanded=true] span:last-child { transform: translateY(-3.75px) rotate(-45deg); }
   nav {
     position: absolute;
     inset: 0 0 auto;

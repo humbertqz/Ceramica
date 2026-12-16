@@ -13,7 +13,7 @@ one(".whatsapp").href = contactURL;
 
 function setupNavigation() {
   const header = one(".masthead");
-  const toggle = one(".menu");
+  const toggle = one(".nav-toggle");
   const links = all("nav a");
   const sections = links.map(link => one(link.hash));
   const footer = one("#pedidos");
@@ -264,46 +264,64 @@ function setupStudio() {
 }
 
 function setupGallery() {
-  const pieces = all(".masonry .piece");
-  const viewer = one("#viewer");
-  const photo = one("img", viewer);
-  const inquiry = one("#inquiry", viewer);
-  const status = one(".viewer-status", viewer);
-  let opener;
-  let current = 0;
+  const spotlight = window.Spotlight;
+  if (!spotlight) return;
 
-  function show(index) {
-    current = (index + pieces.length) % pieces.length;
-    const piece = pieces[current];
-    photo.src = piece.href;
-    photo.alt = one("img", piece).alt;
-    status.textContent = `Foto ${current + 1} de ${pieces.length}. ${photo.alt}`;
-    inquiry.href = whatsapp(`¡Hola, cerámicA! Me interesa la foto ${number(current)} de Piezas. ¿Me compartes el precio y la disponibilidad?`);
-  }
+  const pieces = all("#piezas .piece");
+  const photos = pieces.map(piece => ({ src: piece.href }));
+  const controls = {
+    close: "Cerrar fotografía",
+    prev: "Foto anterior",
+    next: "Foto siguiente",
+    "zoom-in": "Acercar",
+    "zoom-out": "Alejar"
+  };
 
   pieces.forEach((piece, index) => {
     piece.addEventListener("click", event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      opener = piece;
-      show(index);
-      viewer.showModal();
+      if (one("#spotlight")) return;
+
+      const background = [...document.body.children].filter(element => !element.inert);
+      spotlight.show(photos, {
+        control: "page,prev,next,zoom,close",
+        autohide: false,
+        infinite: true,
+        title: false,
+        onchange: slide => {
+          const description = one("img", pieces[slide - 1]).alt;
+          one("#spotlight").setAttribute("aria-label", `Foto ${slide} de ${photos.length}. ${description}`);
+        },
+        onclose: () => {
+          one("#spotlight").inert = true;
+          background.forEach(element => { element.inert = false; });
+          // Spotlight retira el visor después de completar el cierre y restaurar el historial.
+          setTimeout(() => piece.focus({ preventScroll: true }), 200);
+        }
+      }, index + 1);
+
+      const viewer = one("#spotlight");
+      // Spotlight reutiliza el visor que se desactivó durante el cierre.
+      viewer.inert = false;
+      viewer.setAttribute("role", "dialog");
+      viewer.setAttribute("aria-modal", "true");
+      background.forEach(element => { element.inert = true; });
+
+      Object.entries(controls).forEach(([name, label]) => {
+        const control = one(`.spl-${name}`, viewer);
+        control.setAttribute("role", "button");
+        control.setAttribute("aria-label", label);
+        control.tabIndex = 0;
+        control.onkeydown = keyEvent => {
+          if (keyEvent.key !== "Enter" && keyEvent.key !== " ") return;
+          keyEvent.preventDefault();
+          control.click();
+        };
+      });
+      one(".spl-close", viewer).focus();
     });
   });
-  all("[data-viewer-step]", viewer).forEach(button => {
-    button.addEventListener("click", () => show(current + Number(button.dataset.viewerStep)));
-  });
-  viewer.addEventListener("keydown", event => {
-    if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
-      event.preventDefault();
-      show(current + (event.key === "ArrowLeft" ? -1 : 1));
-    }
-  });
-  one("button[autofocus]", viewer).addEventListener("click", () => viewer.close());
-  viewer.addEventListener("click", event => {
-    if (event.target === viewer) viewer.close();
-  });
-  viewer.addEventListener("close", () => opener?.focus());
 }
 
 // Los canales rojo y verde desplazan la imagen de fondo en X e Y.
