@@ -7,7 +7,7 @@ const number = index => String(index + 1).padStart(2, "0");
 const phone = "528124907249";
 const whatsapp = message => `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
 
-const contactURL = whatsapp("¡Hola, ceramicA! Me gustaría hacer un pedido. ¿Qué piezas tienes disponibles?");
+const contactURL = whatsapp("¡Hola, cerámicA! Me gustaría hacer un pedido. ¿Qué piezas tienes disponibles?");
 one("#contact").href = contactURL;
 one(".whatsapp").href = contactURL;
 
@@ -278,7 +278,7 @@ function setupGallery() {
     photo.src = piece.href;
     photo.alt = one("img", piece).alt;
     status.textContent = `Foto ${current + 1} de ${pieces.length}. ${photo.alt}`;
-    inquiry.href = whatsapp(`¡Hola, ceramicA! Me interesa la foto ${number(current)} de Piezas. ¿Me compartes el precio y la disponibilidad?`);
+    inquiry.href = whatsapp(`¡Hola, cerámicA! Me interesa la foto ${number(current)} de Piezas. ¿Me compartes el precio y la disponibilidad?`);
   }
 
   pieces.forEach((piece, index) => {

@@ -110,7 +110,7 @@ nav :is([aria-current], a:hover)::before { transform: scale(1); }
   visibility: hidden;
 }
 img.current { visibility: visible; }
-.hero-photos img:first-child { object-position: 50% 23%; }
+.hero-photos img:first-child { object-position: 58% 56%; }
 .hero-photos img:last-of-type { object-position: 50% 51%; }
 .ink { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .hero::after {
@@ -140,7 +140,6 @@ h1 { font-size: min(14.3vw, 28svh); line-height: .94; letter-spacing: -.058em; m
   border-radius: 4px;
 }
 .thumbnails img { border-radius: inherit; width: 100%; height: 100%; object-fit: cover; opacity: .76; transition: opacity .4s; }
-.thumbnails button:first-child img { object-position: 50% 23%; }
 .thumbnails button::after {
   content: "";
   position: absolute;
@@ -285,7 +284,9 @@ footer .text-link { font-size: var(--body); }
 .credits { display: flex; align-items: center; gap: 3vw; margin-top: 36px; padding: 28px 92px 0 0; border-top: 1px solid var(--line); }
 .credits a:first-child { font-size: 2rem; letter-spacing: -.058em; font-weight: 530; }
 .credits a:last-child { display: flex; gap: .6em; margin-left: auto; }
-.credits .icon { rotate: -90deg; }
+.credits a:last-child .icon { rotate: -90deg; }
+.instagram { display: inline-flex; align-items: center; gap: .45em; min-height: 24px; }
+.instagram:hover { text-decoration: underline; text-underline-offset: .2em; }
 .whatsapp {
   --lens-filter: blur(5px);
   position: fixed;
@@ -359,7 +360,6 @@ footer .text-link { font-size: var(--body); }
   .menu-open nav { visibility: visible; clip-path: inset(0); transition-delay: 0s; }
   .masthead { isolation: isolate; }
   .hero { padding-block: 110px; }
-  .hero-photos img:first-child { object-position: 53% 35%; }
   .hero::after { background: linear-gradient(#0009, #0001 28%, #0006 64%, #0009); }
   .intro { margin-top: 7svh; }
   h1 { font-size: 21.8vw; }
